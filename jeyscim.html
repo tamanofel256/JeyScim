@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeycsim | All Features Unlocked</title>
+    <link href="https://unpkg.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #818cf8;
+            --bg: #020617;
+            --card: rgba(30, 41, 59, 0.6);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { transition: all 0.3s ease; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: #f1f5f9;
+            margin: 0;
+            padding-top: 70px;
+        }
+
+        /* Navigasi Langsung Ada */
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(2, 6, 23, 0.9); backdrop-filter: blur(15px);
+            padding: 15px 5%; display: flex; justify-content: space-between;
+            align-items: center; border-bottom: 1px solid var(--border); z-index: 1000;
+        }
+
+        /* Hero Laptop Gede */
+        .laptop-container {
+            width: 100%; max-width: 900px; margin: 40px auto;
+            border-radius: 20px; box-shadow: 0 0 50px rgba(129, 140, 248, 0.3);
+            overflow: hidden;
+        }
+        .laptop-img { width: 100%; display: block; }
+
+        /* Pages Area */
+        .page { display: none; padding: 40px 8%; }
+        .active { display: block; animation: slideUp 0.5s ease; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .glass-card {
+            background: var(--card); backdrop-filter: blur(10px);
+            padding: 25px; border-radius: 20px; border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        /* Input & Notepad */
+        textarea {
+            width: 100%; height: 350px; background: #000;
+            color: #10b981; border: 1px solid var(--border);
+            border-radius: 15px; padding: 20px; font-family: 'Courier New', monospace;
+        }
+
+        .btn {
+            background: var(--primary); color: white; border: none;
+            padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold;
+        }
+
+        input {
+            padding: 10px; border-radius: 8px; border: 1px solid var(--border);
+            background: rgba(255,255,255,0.1); color: white;
+        }
+
+        code { display: block; background: #111; padding: 10px; border-radius: 8px; color: #fbbf24; margin: 10px 0; }
+        
+        #clock { color: var(--primary); font-family: monospace; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div style="font-weight: 800; letter-spacing: 1px;">JEYCSIM <span id="clock"></span></div>
+        <div class="nav-links">
+            <button onclick="changePage('home')" style="background:none; border:none; color:white; cursor:pointer; margin:0 10px;">Home</button>
+            <button onclick="changePage('tutorial')" style="background:none; border:none; color:white; cursor:pointer; margin:0 10px;">Tutorials</button>
+            <button onclick="changePage('notepad')" style="background:none; border:none; color:white; cursor:pointer; margin:0 10px;">Notepad</button>
+        </div>
+        <div>
+            <input type="text" id="user-name-input" placeholder="Set Nama..." oninput="saveNameLocal()" style="width:120px; font-size:0.8rem;">
+        </div>
+    </nav>
+
+    <!-- PAGE HOME (LANGSUNG TERBUKA) -->
+    <div id="home" class="page active">
+        <h1 data-aos="fade-right">Selamat Datang, <span id="display-name" style="color:var(--primary)">User</span>!</h1>
+        <p>Akses semua fitur Jeycsim secara instan tanpa ribet login.</p>
+        
+        <div class="laptop-container" data-aos="zoom-in">
+            <img src="https://unsplash.com" class="laptop-img">
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+            <div class="glass-card"><h3>🚀 Speed</h3><p>Akses instan ke semua library coding.</p></div>
+            <div class="glass-card"><h3>📂 Auto-Save</h3><p>Catatan tersimpan otomatis di browser.</p></div>
+        </div>
+    </div>
+
+    <!-- PAGE TUTORIAL -->
+    <div id="tutorial" class="page">
+        <h2>📚 Library Tutorial Lengkap</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            <div class="glass-card" data-aos="fade-up"><h3>Windows Batch</h3><code>@echo off<br>echo Hello World<br>pause</code></div>
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="100"><h3>HTML Dasar</h3><code>&lt;button&gt;Klik&lt;/button&gt;</code></div>
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="200"><h3>Python Intro</h3><code>print("Jeycsim Elite")</code></div>
+            <div class="glass-card" data-aos="fade-up" data-aos-delay="300"><h3>JS Popup</h3><code>alert("Welcome!");</code></div>
+            <div class="glass-card"><h3>CSS Color</h3><code>body { background: blue; }</code></div>
+            <div class="glass-card"><h3>PHP Echo</h3><code>echo "Hi!";</code></div>
+            <div class="glass-card"><h3>SQL Select</h3><code>SELECT * FROM users;</code></div>
+            <div class="glass-card"><h3>C++ Basic</h3><code>cout << "Hello";</code></div>
+        </div>
+    </div>
+
+    <!-- PAGE NOTEPAD -->
+    <div id="notepad" class="page">
+        <h2>📝 Professional Notepad</h2>
+        <textarea id="note-box" placeholder="Tulis sesuatu dan download hasilnya..."></textarea>
+        <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+            <input type="text" id="fn" placeholder="Nama file" style="flex:1">
+            <input type="text" id="ex" placeholder=".html" style="width:70px">
+            <button class="btn" onclick="downloadFile()">💾 Download Sekarang</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com"></script>
+    <script>
+        AOS.init();
+
+        // JAM DIGITAL
+        setInterval(() => {
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString();
+        }, 1000);
+
+        // NAVIGASI
+        function changePage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // SAVE NAMA PERMANEN (TANPA LOGIN)
+        window.onload = () => {
+            const storedName = localStorage.getItem('jey_ghost_name');
+            if (storedName) {
+                document.getElementById('user-name-input').value = storedName;
+                document.getElementById('display-name').innerText = storedName;
+            }
+        };
+
+        function saveNameLocal() {
+            const name = document.getElementById('user-name-input').value;
+            localStorage.setItem('jey_ghost_name', name);
+            document.getElementById('display-name').innerText = name || "User";
+        }
+
+        // NOTEPAD DOWNLOAD
+        function downloadFile() {
+            const text = document.getElementById('note-box').value;
+            const name = document.getElementById('fn').value || 'jeycsim_file';
+            let ext = document.getElementById('ex').value || '.txt';
+            if(!ext.startsWith('.')) ext = '.' + ext;
+            
+            const blob = new Blob([text], {type: "text/plain"});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = name + ext;
+            a.click();
+        }
+    </script>
+</body>
+</html>
